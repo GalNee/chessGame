@@ -54,6 +54,13 @@ public class Board {
 
             }
         }
+
+    }
+
+    public void move(int[] move) {
+        Piece movedPiece = board[move[1] - 1][move[0] - 1].getPiece();
+        board[move[1] - 1][move[0] - 1].setPiece(null);
+        board[move[3] - 1][move[2] - 1].setPiece(movedPiece);
     }
 
 }
