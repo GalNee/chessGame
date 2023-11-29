@@ -54,6 +54,24 @@ public class Board {
 
             }
         }
+
+    }
+
+    public void move(int[] move) {
+        Piece movedPiece = board[move[1] - 1][move[0] - 1].getPiece();
+        board[move[1] - 1][move[0] - 1].setPiece(null);
+        board[move[3] - 1][move[2] - 1].setPiece(movedPiece);
+    }
+
+    public boolean validMove(int[] move) {
+        for (int i = 0; i < 4; i++) {
+            if (move[i] > 8 || move[i] < 1)
+                return false;
+
+
+        }
+        return (move[0] != move[2] || move[1] != move[3]) && board[move[1] - 1][move[0] - 1].getPiece() != null;
+
     }
 
 }
