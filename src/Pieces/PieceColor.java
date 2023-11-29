@@ -6,7 +6,7 @@ public enum PieceColor {
     WHITESQUARE("\u001B[97m"),
     BLACKSQUARE("\u001B[90m");
 
-    String value;
+    final String value;
     PieceColor(String value) {
         this.value = value;
     }

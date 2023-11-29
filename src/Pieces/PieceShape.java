@@ -9,7 +9,7 @@ public enum PieceShape {
     KING("♚");
 
 
-    private String value;
+    final String value;
 
 
     PieceShape(String value) {

@@ -3,9 +3,6 @@ package board;
 import Pieces.*;
 
 public class Board {
-    public Square[][] getBoard() {
-        return board;
-    }
 
     Square[][] board = new Square[8][8];
 
