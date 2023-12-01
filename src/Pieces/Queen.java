@@ -1,13 +1,11 @@
 package Pieces;
 
 public class Queen extends Piece{
-    PieceShape shape = PieceShape.QUEEN;
     public Queen(PieceColor color) {
         super(color);
+        shape = PieceShape.QUEEN;
+
     }
 
-    @Override
-    public String toString() {
-        return (color.toString() + shape.toString());
-    }
+
 }

@@ -1,44 +1,32 @@
 import board.Board;
+import board.Move;
 
 import java.util.Scanner;
 
 public class Game {
     Scanner reader = new Scanner(System.in);
     boolean gameIsOn = true;
-    Board board = new Board();
+    private final Board board = new Board();
+
+
 
     public void playGame() {
         board.setStartPosition();
         board.printBoard();
         while (gameIsOn) {
-            System.out.print("enter your move: ");
+            System.out.print("\nenter your move: ");
             String move = reader.next();
             System.out.println("\n\n\n");
-            int[] convertedMove = convert(move);
-            if (board.validMove(convertedMove)) {
-                board.move(convertedMove);
-                board.printBoard();
-            }
-            else {
-                System.out.println("thats not a valid move, try again");
+            Move convertedMove = convert(move);
+            board.move(convertedMove);
+
             }
 
         }
-    }
 
-    int[] convert(String move) {
-        char[] splitmove = move.toCharArray();
-        int conv;
-        int[] convertedMove = new int[4];
-        for (int i = 0; i < 4; i++) {
-            if (i % 2 == 0)
-                conv = (int) (splitmove[i]) - 96;
-            else
-                conv = (int) (splitmove[i]) - 48;
 
-            convertedMove[i] = conv;
-        }
-        return convertedMove;
-
+    private Move convert(String move) {
+        char[] splitMove = move.toCharArray();
+        return new Move((int) (splitMove[1]) - 49, (int) (splitMove[0]) - 97, (int) (splitMove[3]) - 49, (int) (splitMove[2]) - 97);
     }
 }

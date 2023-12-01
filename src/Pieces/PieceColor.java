@@ -3,8 +3,8 @@ package Pieces;
 public enum PieceColor {
     WHITE("\u001B[94m"),
     BLACK("\u001B[31m"),
-    WHITESQUARE("\u001B[97m"),
-    BLACKSQUARE("\u001B[90m");
+    WHITESQUARE("\u001B[38;5;231m"),
+    BLACKSQUARE("\u001B[30m");
 
     final String value;
     PieceColor(String value) {

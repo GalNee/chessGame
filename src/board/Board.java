@@ -3,7 +3,6 @@ package board;
 import Pieces.*;
 
 public class Board {
-
     Square[][] board = new Square[8][8];
 
     public void printBoard() {
@@ -17,7 +16,10 @@ public class Board {
             }
             System.out.println(" ");
         }
-        System.out.println("   A  B   C   D  E   F   G   H ");
+        System.out.print("\u001B[38;2;30;31;34m" + "1 " + " \u001B[0m");
+        for (char chr = 'A'; chr < 'I'; chr++)
+
+            System.out.print(chr + "\u001B[38;2;30;31;34m" + "♟" + " \u001B[0m");
     }
 
     public void setStartPosition() {
@@ -57,21 +59,22 @@ public class Board {
 
     }
 
-    public void move(int[] move) {
-        Piece movedPiece = board[move[1] - 1][move[0] - 1].getPiece();
-        board[move[1] - 1][move[0] - 1].setPiece(null);
-        board[move[3] - 1][move[2] - 1].setPiece(movedPiece);
-    }
-
-    public boolean validMove(int[] move) {
-        for (int i = 0; i < 4; i++) {
-            if (move[i] > 8 || move[i] < 1)
-                return false;
-
-
+    public void move(Move move) {
+        if (isValidMove(move)) {
+            Piece movedPiece = board[move.originRow][move.originColumn].getPiece();
+            board[move.originRow][move.originColumn].setPiece(null);
+            board[move.targetRow][move.targetColumn].setPiece(movedPiece);
+            printBoard();
+        } else {
+            System.out.println("That's not a valid move, try again");
         }
-        return (move[0] != move[2] || move[1] != move[3]) && board[move[1] - 1][move[0] - 1].getPiece() != null;
-
     }
 
+    private boolean isValidMove(Move move) {
+        MoveChecker checker = new MoveChecker(move, board);
+        if (!checker.checkIfCanMove() || move.originRow > 7 || move.originRow < 0 || move.originColumn > 7 || move.originColumn < 0 || move.targetRow > 7 || move.targetRow < 0 || move.targetColumn > 7 || move.targetColumn < 0)
+            return false;
+        return (move.originColumn != move.targetColumn || move.originRow != move.targetRow) && board[move.originRow][move.originColumn].getPiece() != null;
+
+    }
 }
