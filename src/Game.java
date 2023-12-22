@@ -1,6 +1,5 @@
 import board.Board;
 import board.Move;
-
 import java.util.Scanner;
 
 public class Game {

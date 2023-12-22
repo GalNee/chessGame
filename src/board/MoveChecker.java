@@ -1,16 +1,34 @@
 package board;
 
+import Pieces.PieceColor;
+import Pieces.*;
+
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Scanner;
 
 public class MoveChecker {
     Square[][] board;
     Move move;
+
+
     ArrayList<int[]> allowedTargets = new ArrayList<>();
 
     public MoveChecker(Move move, Square[][] board) {
         this.move = move;
         this.board = board;
+
+    }
+
+    private void allowedTargetsFromArray(int[][] theArray) {
+        for (int[] m : theArray) {
+            if (m[0] < 8 && m[0] > -1 && m[1] < 8 && m[1] > -1) {
+                if (board[m[1]][m[0]].getPiece() == null)
+                    allowedTargets.add(m);
+                else if (board[m[1]][m[0]].getPiece().getColor() != board[move.originRow][move.originColumn].getPiece().getColor())
+                    allowedTargets.add(m);
+            }
+        }
 
     }
 
@@ -140,18 +158,18 @@ public class MoveChecker {
     boolean checkIfCanMove() {
 
         switch (board[move.originRow][move.originColumn].getPiece().shape) {
-//            case KING -> {
-//                return kingAbleToMove();
-//            }
+            case KING -> {
+                return kingAbleToMove();
+            }
             case QUEEN -> {
                 return isQueenAbleToMove();
             }
             case BISHOP -> {
                 return isBishopAbleToMove();
             }
-//            case KNIGHT -> {
-//                return knightAbleToMove();
-//            }
+            case KNIGHT -> {
+                return knightAbleToMove();
+            }
             case ROOK -> {
                 return isRookAbleToMove();
             }
@@ -163,10 +181,20 @@ public class MoveChecker {
     }
 
 
-    //    boolean kingAbleToMove() {
-//
-//    }
-//
+    boolean kingAbleToMove() {
+        int[][] kingMoves = new int[][]{{move.originColumn + 1, move.originRow},
+                {move.originColumn + 1, move.originRow + 1},
+                {move.originColumn + 1, move.originRow - 1},
+                {move.originColumn, move.originRow + 1},
+                {move.originColumn, move.originRow - 1},
+                {move.originColumn - 1, move.originRow},
+                {move.originColumn - 1, move.originRow + 1},
+                {move.originColumn - 1, move.originRow - 1},
+        };
+        allowedTargetsFromArray(kingMoves);
+        return contains(allowedTargets, move);
+    }
+
     private boolean isQueenAbleToMove() {
         rowMove();
         columnMove();
@@ -174,9 +202,20 @@ public class MoveChecker {
         leftDiagonal();
         return contains(allowedTargets, move);
     }
-//
-//    boolean knightAbleToMove() {
-//    }
+
+    boolean knightAbleToMove() {
+        int[][] knightMoves = new int[][]{{move.originColumn + 2, move.originRow + 1},
+                {move.originColumn + 1, move.originRow + 2},
+                {move.originColumn - 1, move.originRow + 2},
+                {move.originColumn - 2, move.originRow + 1},
+                {move.originColumn - 2, move.originRow - 1},
+                {move.originColumn - 1, move.originRow - 2},
+                {move.originColumn + 1, move.originRow - 2},
+                {move.originColumn + 2, move.originRow - 1},
+        };
+        allowedTargetsFromArray(knightMoves);
+        return contains(allowedTargets, move);
+    }
 
     private boolean isRookAbleToMove() {
         rowMove();
@@ -185,14 +224,59 @@ public class MoveChecker {
     }
 
     private boolean isPawnAbleToMove() {
-
-        return true;
+        int directionalIncrement;
+        int startingRow;
+        PieceColor color = board[move.originRow][move.originColumn].getPiece().getColor();
+        if (color == PieceColor.BLACK) {
+            directionalIncrement = -1;
+            startingRow = 6;
+        } else {
+            directionalIncrement = 1;
+            startingRow = 1;
+        }
+        if (board[move.originRow + directionalIncrement][move.originColumn].getPiece() == null) {
+            allowedTargets.add(new int[]{move.originColumn, move.originRow + directionalIncrement});
+            if (startingRow == move.originRow && board[move.originRow + 2 * directionalIncrement][move.originColumn].getPiece() == null)
+                allowedTargets.add(new int[]{move.originColumn, move.originRow + 2 * directionalIncrement});
+        }
+        for (int i = -1; i < 2; i += 2) {
+            if (board[move.originRow + directionalIncrement][move.originColumn + i].getPiece() != null) {
+                if (board[move.originRow + directionalIncrement][move.originColumn + i].getPiece().getColor() != board[move.originRow][move.originColumn].getPiece().getColor())
+                    allowedTargets.add(new int[]{move.originColumn + i, move.originRow + directionalIncrement});
+            }
+        }
+        if (contains(allowedTargets, move) && move.targetRow == (3.5 * directionalIncrement + 3.5))
+            pawnPromote();
+        return contains(allowedTargets, move);
     }
 
     private boolean isBishopAbleToMove() {
         rightDiagonal();
         leftDiagonal();
         return contains(allowedTargets, move);
+    }
+
+    private void pawnPromote() {
+        Scanner reader = new Scanner(System.in);
+        System.out.println("You want to promote your pawn into a: (r=♜, b=♝, n=♞, anything else=♛) ");
+        char inputPromotedPiece = reader.next().charAt(0);
+        Piece promotedPiece;
+        switch (inputPromotedPiece) {
+            case 'r' -> {
+                promotedPiece = new Rook(board[move.originRow][move.originColumn].getPiece().getColor());
+            }
+            case 'b' -> {
+                promotedPiece = new Bishop(board[move.originRow][move.originColumn].getPiece().getColor());
+            }
+            case 'n' -> {
+                promotedPiece = new Knight(board[move.originRow][move.originColumn].getPiece().getColor());
+            }
+            default -> {
+                promotedPiece = new Queen(board[move.originRow][move.originColumn].getPiece().getColor());
+            }
+        }
+
+        board[move.originRow][move.originColumn].setPiece(promotedPiece);
     }
 
 }
