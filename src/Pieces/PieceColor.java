@@ -1,17 +1,24 @@
 package Pieces;
 
 public enum PieceColor {
-    WHITE("\u001B[94m"),
-    BLACK("\u001b[38;5;160m"),
-    WHITESQUARE("\u001B[38;5;231m"),
-    BLACKSQUARE("\u001B[30m");
+    WHITE("\u001B[94m", 0),
+    BLACK("\u001b[38;5;160m", 1),
+    WHITESQUARE("\u001B[38;5;231m" , 3),
+    BLACKSQUARE("\u001B[30m", 4);
 
-    final String value;
-    PieceColor(String value) {
+    final String string;
+    final int value;
+
+    public int getValue() {
+        return value;
+    }
+
+    PieceColor(String string, int value) {
+        this.string = string;
         this.value = value;
     }
     @Override
     public String toString() {
-        return this.value;
+        return this.string;
     }
 }

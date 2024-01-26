@@ -7,6 +7,8 @@ public class Square {
     SquareColor color;
     Piece piece;
 
+
+
     public Square(SquareColor color, Piece piece) {
         this.color = color;
         this.piece = piece;
@@ -31,6 +33,6 @@ public class Square {
                 invisible = PieceColor.WHITESQUARE;
             return color.value + " " + invisible + "♟" + " \u001B[0m";
         }
-        return color.value + " " + piece + " \u001B[0m";
+        return color.value + piece + "\u001B[0m";
     }
 }
