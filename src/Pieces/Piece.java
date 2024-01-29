@@ -1,14 +1,16 @@
 package Pieces;
 
+import java.util.ArrayList;
+
 public abstract class Piece {
     PieceColor color;
     boolean passantable;
 
+    PieceShape shape;
+
     public PieceShape getShape() {
         return shape;
     }
-
-    PieceShape shape;
 
     public boolean isPassantable() {
         return passantable;
@@ -26,6 +28,8 @@ public abstract class Piece {
     public Piece(PieceColor color) {
         this.color = color;
     }
+
+    public abstract ArrayList<int[]> allowedTargets(int originRow, int originColumn, boolean CheckForKingSafety);
 
     @Override
     public String toString() {
