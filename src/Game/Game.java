@@ -32,7 +32,7 @@ public class Game {
         Board.shared.setStartPosition();
         Board.shared.printBoard();
         while (gameIsOn) {
-            System.out.print("Enter your move: ");
+            System.out.print("\nEnter your move: ");
             String move = reader.next();
             System.out.println("\n\n\n");
             try {

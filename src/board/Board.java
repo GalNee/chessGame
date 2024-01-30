@@ -192,7 +192,7 @@ public class Board {
     }
 
     private boolean isValidMove(Move move) {
-        if (move.originRow > 7 || move.originRow < 0 || move.originColumn > 7 || move.originColumn < 0 || move.targetRow > 7 || move.targetRow < 0 || move.targetColumn > 7 || move.targetColumn < 0 || board[move.originRow][move.originColumn].getPiece() == null)
+        if (board[move.originRow][move.originColumn].getPiece() == null)
             return false;
         if (board[move.originRow][move.originColumn].getPiece().getColor() != turn) return false;
         return (move.originColumn != move.targetColumn || move.originRow != move.targetRow) && MoveChecker.shared.checkIfCanMove(move);
